@@ -1,0 +1,16 @@
+# Never publish keys, secrets, captures or raw reports
+.env
+*.key
+*.pem
+*.pcap
+*.pcapng
+id_*
+wg*.conf
+*.pdf
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
