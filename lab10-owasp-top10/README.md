@@ -1,18 +1,12 @@
 # Lab 10: OWASP Top 10
 
-[← All labs](../README.md)
+[← All labs](../README.md) · [Instructions](INSTRUCTIONS.md)
 
 ## Brief
 
 **Scenario:** *ShopLab* has passed its first round of fixes. Assess it again from the account of an ordinary user, `alice`, against the OWASP Top 10 (2021).
 
-**Objectives**
-
-- Exploit flaws in access control, configuration, file upload and outgoing requests.
-- Fix them in the source code.
-- Replay each attack, then look for ways around the fixes.
-
-**Environment:** Docker containers with PHP and Apache. The starter code is by Pr. NASRI, and I applied the first round of fixes following the lab instructions.
+**Environment:** Docker containers with PHP and Apache. The starter code is by Pr. NASRI, and I applied the first round of fixes following the course material.
 
 | Category | Weakness | Flaw | Fix |
 |---|---|---|---|

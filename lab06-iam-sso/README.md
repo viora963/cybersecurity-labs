@@ -1,17 +1,10 @@
 # Lab 6: From identity silos to SSO
 
-[← All labs](../README.md)
+[← All labs](../README.md) · [Instructions](INSTRUCTIONS.md)
 
 ## Brief
 
 **Scenario:** three internal applications each keep their own accounts, so people have several passwords and former staff keep their access.
-
-**Objectives**
-
-- Show the risks of separate accounts.
-- Introduce single sign-on with OpenID Connect.
-- Make one LDAP directory the source of identity.
-- Test joining, changing role and an outage.
 
 **Environment:** Docker, Keycloak, OpenLDAP, two PHP apps and one Flask app.
 

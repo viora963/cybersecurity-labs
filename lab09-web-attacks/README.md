@@ -1,16 +1,10 @@
 # Lab 9: Web attacks and fixes
 
-[← All labs](../README.md)
+[← All labs](../README.md) · [Instructions](INSTRUCTIONS.md)
 
 ## Brief
 
 **Scenario:** *ShopLab*, a small online shop, is about to go live. Test it as an attacker would, then fix it and replay every attack.
-
-**Objectives**
-
-- Find and exploit injection, XSS and authentication flaws.
-- Fix the root cause of each one.
-- Prove that the original attacks no longer work.
 
 **Environment:** Docker containers with PHP, Apache, MySQL and an attacker machine.
 

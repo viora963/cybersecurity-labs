@@ -1,17 +1,10 @@
 # Lab 2: DAC, MAC, RBAC and ABAC
 
-[← All labs](../README.md)
+[← All labs](../README.md) · [Instructions](INSTRUCTIONS.md)
 
 ## Brief
 
 **Scenario:** the same document app now needs sharing between colleagues, mandatory classification, job roles and rules that depend on context.
-
-**Objectives**
-
-- Let authors share their own documents (DAC).
-- Impose a clearance policy that nobody can override (MAC).
-- Grant permissions through roles (RBAC).
-- Restrict drafts and editing hours (ABAC).
 
 **Environment:** PHP and MySQL, running locally.
 

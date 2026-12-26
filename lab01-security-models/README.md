@@ -1,16 +1,10 @@
 # Lab 1: Bell-LaPadula and Biba
 
-[← All labs](../README.md)
+[← All labs](../README.md) · [Instructions](INSTRUCTIONS.md)
 
 ## Brief
 
 **Scenario:** an internal document app lets every user read and edit everything. The organisation needs classified documents to stay confidential and trusted documents to stay reliable.
-
-**Objectives**
-
-- Enforce confidentiality with Bell-LaPadula.
-- Enforce integrity with Biba.
-- Check that every forbidden read and write is refused on the server.
 
 **Environment:** PHP and MySQL, running locally.
 

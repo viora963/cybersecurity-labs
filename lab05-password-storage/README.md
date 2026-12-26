@@ -1,16 +1,10 @@
 # Lab 5: Password storage and offline cracking
 
-[← All labs](../README.md)
+[← All labs](../README.md) · [Instructions](INSTRUCTIONS.md)
 
 ## Brief
 
 **Scenario:** a password database has leaked. Work out how quickly it falls, then design storage that resists the same attack.
-
-**Objectives**
-
-- Identify hash formats and crack the weak ones.
-- Measure the cost of fast and slow hash functions.
-- Build a login that upgrades old hashes without disturbing users.
 
 **Environment:** Kali Linux, Hashcat, John the Ripper, Python and MySQL.
 

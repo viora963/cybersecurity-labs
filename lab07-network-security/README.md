@@ -1,16 +1,10 @@
 # Lab 7: Network attacks and defences
 
-[← All labs](../README.md)
+[← All labs](../README.md) · [Instructions](INSTRUCTIONS.md)
 
 ## Brief
 
 **Scenario:** a small company network still uses HTTP and Telnet. Show what an insider can intercept or disrupt, then close each hole.
-
-**Objectives**
-
-- Demonstrate sniffing, man-in-the-middle and denial of service.
-- Detect and block attacks with an IDS and an IPS.
-- Encrypt the traffic, segment access and check what remains visible.
 
 **Environment:** an isolated Docker network with a server (`10.10.0.10`), a victim that logs in every 8 seconds (`10.10.0.20`) and a Kali attacker (`10.10.0.66`).
 

@@ -1,16 +1,10 @@
 # Labs 3 & 4: Linux audit and hardening
 
-[← All labs](../README.md)
+[← All labs](../README.md) · [Instructions](INSTRUCTIONS.md)
 
 ## Brief
 
 **Scenario:** an outdated Linux server is exposed on the internal network. Show what an attacker can do with it, then reduce its attack surface.
-
-**Objectives**
-
-- Map the exposed services and rank the risks.
-- Test the strength of remote access.
-- Audit the system, harden it and measure the result.
 
 **Environment:** a Kali Linux VM (`192.168.74.128`) and a Metasploitable 2 VM (`192.168.74.129`) on a private virtual network.
 

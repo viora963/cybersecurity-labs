@@ -9,16 +9,16 @@ Most of them follow the same loop: **attack a system, understand why it worked, 
 
 ## Labs
 
-| Lab | Topic | What I did | Tools |
-|---|---|---|---|
-| [1](lab01-security-models/README.md) | Formal security models | Implemented Bell-LaPadula and Biba in a document app | PHP, MySQL |
-| [2](lab02-access-control/README.md) | Access control | Layered DAC, MAC, RBAC and ABAC in the same app | PHP, MySQL |
-| [3 & 4](lab03-04-linux-hardening/README.md) | Linux audit and hardening | Scanned and brute-forced Metasploitable 2, then hardened it | Nmap, Hydra, Lynis, iptables |
-| [5](lab05-password-storage/README.md) | Password storage | Cracked fast hashes, measured slow ones, built an Argon2id login | Hashcat, John, Python |
-| [6](lab06-iam-sso/README.md) | Identity and SSO | Moved three apps from local accounts to Keycloak and LDAP | Keycloak, OpenLDAP, Docker |
-| [7](lab07-network-security/README.md) | Network security | Sniffing, ARP spoofing and SYN flood, then seven defences | Wireshark, Suricata, WireGuard, iptables |
-| [9](lab09-web-attacks/README.md) | Web attacks | SQL injection, XSS, command injection and brute force, then fixes | PHP, MySQL, Python |
-| [10](lab10-owasp-top10/README.md) | OWASP Top 10 | Exploited and fixed four categories, then retested and hardened the fixes | PHP, Apache |
+| Lab | Topic | What I did | Tools | Instructions |
+|---|---|---|---|---|
+| [1](lab01-security-models/README.md) | Formal security models | Implemented Bell-LaPadula and Biba in a document app | PHP, MySQL | [Read](lab01-security-models/INSTRUCTIONS.md) |
+| [2](lab02-access-control/README.md) | Access control | Layered DAC, MAC, RBAC and ABAC in the same app | PHP, MySQL | [Read](lab02-access-control/INSTRUCTIONS.md) |
+| [3 & 4](lab03-04-linux-hardening/README.md) | Linux audit and hardening | Scanned and brute-forced Metasploitable 2, then hardened it | Nmap, Hydra, Lynis, iptables | [Read](lab03-04-linux-hardening/INSTRUCTIONS.md) |
+| [5](lab05-password-storage/README.md) | Password storage | Cracked fast hashes, measured slow ones, built an Argon2id login | Hashcat, John, Python | [Read](lab05-password-storage/INSTRUCTIONS.md) |
+| [6](lab06-iam-sso/README.md) | Identity and SSO | Moved three apps from local accounts to Keycloak and LDAP | Keycloak, OpenLDAP, Docker | [Read](lab06-iam-sso/INSTRUCTIONS.md) |
+| [7](lab07-network-security/README.md) | Network security | Sniffing, ARP spoofing and SYN flood, then seven defences | Wireshark, Suricata, WireGuard, iptables | [Read](lab07-network-security/INSTRUCTIONS.md) |
+| [9](lab09-web-attacks/README.md) | Web attacks | SQL injection, XSS, command injection and brute force, then fixes | PHP, MySQL, Python | [Read](lab09-web-attacks/INSTRUCTIONS.md) |
+| [10](lab10-owasp-top10/README.md) | OWASP Top 10 | Exploited and fixed four categories, then retested and hardened the fixes | PHP, Apache | [Read](lab10-owasp-top10/INSTRUCTIONS.md) |
 
 Numbering follows the course, which has no lab 8.
 
@@ -31,7 +31,7 @@ Numbering follows the course, which has no lab 8.
 
 ## About this repository
 
-- Each page opens with a short brief in my own words, followed by my results and fixes. The course's own files are not included.
+- Each lab has two pages: the instructions (context, requirements and acceptance criteria) and my solution. The instructions are original text, not the course's own files.
 - Some code is vulnerable on purpose, to show the flaw. Anything that should not be reused is marked.
 - Screenshots are in French because the lab applications are. Private keys, tokens and local usernames have been left out.
 - Where a result was partial or not demonstrated, the page says so.
