@@ -1,12 +1,19 @@
 # Lab 6: From identity silos to SSO
 
-> Original instructions: [lab6.md](https://github.com/nasri-lab/introduction-cybersecurity/blob/main/labs/lab6.md)
-
 [← All labs](../README.md)
 
-## Goal
+## Brief
 
-Take three applications that each manage their own accounts and move them to a single source of identity.
+**Scenario:** three internal applications each keep their own accounts, so people have several passwords and former staff keep their access.
+
+**Objectives**
+
+- Show the risks of separate accounts.
+- Introduce single sign-on with OpenID Connect.
+- Make one LDAP directory the source of identity.
+- Test joining, changing role and an outage.
+
+**Environment:** Docker, Keycloak, OpenLDAP, two PHP apps and one Flask app.
 
 | App | Stack | Step 1 | Step 2 | Step 3 |
 |---|---|---|---|---|
@@ -86,7 +93,7 @@ IntraGI was changed to authenticate against LDAP directly, and its `password_md5
 - **Logging out is not global.** Each app keeps its own session unless back-channel logout is set up.
 - IntraGI shares the password but does not get SSO, because an LDAP bind needs the password each time.
 
-## What I learned
+## Key takeaways
 
 - Centralising identity makes joining, changing role and leaving a single action.
 - Applications are safer when they never see a password.

@@ -1,12 +1,19 @@
 # Lab 2: DAC, MAC, RBAC and ABAC
 
-> Original instructions: [lab2.md](https://github.com/nasri-lab/introduction-cybersecurity/blob/main/labs/lab2.md)
-
 [← All labs](../README.md)
 
-## Goal
+## Brief
 
-Add four access control models to the document app and see how they combine.
+**Scenario:** the same document app now needs sharing between colleagues, mandatory classification, job roles and rules that depend on context.
+
+**Objectives**
+
+- Let authors share their own documents (DAC).
+- Impose a clearance policy that nobody can override (MAC).
+- Grant permissions through roles (RBAC).
+- Restrict drafts and editing hours (ABAC).
+
+**Environment:** PHP and MySQL, running locally.
 
 | Model | Who or what decides | Rule in this lab |
 |---|---|---|
@@ -83,7 +90,7 @@ With the time simulated at 22:00, editing is refused even to someone who has eve
 
 ![Edit refused outside working hours](images/abac-outside-hours.png)
 
-## What I learned
+## Key takeaways
 
 - The models stack: a request must pass **every** check, so the strictest one wins.
 - DAC is flexible but relies on each owner's judgement. MAC removes that choice.

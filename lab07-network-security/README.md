@@ -1,14 +1,18 @@
 # Lab 7: Network attacks and defences
 
-> Original instructions: [lab7.md](https://github.com/nasri-lab/introduction-cybersecurity/blob/main/labs/lab7.md)
-
 [← All labs](../README.md)
 
-## Goal
+## Brief
 
-Attack a small network, then close each hole and check what the attacker can still see.
+**Scenario:** a small company network still uses HTTP and Telnet. Show what an insider can intercept or disrupt, then close each hole.
 
-**Setup:** an isolated Docker network with a server (`10.10.0.10`), a victim that logs in every 8 seconds (`10.10.0.20`) and a Kali attacker (`10.10.0.66`).
+**Objectives**
+
+- Demonstrate sniffing, man-in-the-middle and denial of service.
+- Detect and block attacks with an IDS and an IPS.
+- Encrypt the traffic, segment access and check what remains visible.
+
+**Environment:** an isolated Docker network with a server (`10.10.0.10`), a victim that logs in every 8 seconds (`10.10.0.20`) and a Kali attacker (`10.10.0.66`).
 
 ## Part 1: attacks
 
@@ -103,9 +107,11 @@ iptables -A INPUT -i wg0 -p tcp -m multiport --dports 22,443 -s 10.99.0.2 -j ACC
 iptables -P INPUT DROP
 ```
 
+These rules cover IPv4 only. On a network with IPv6, `ip6tables` needs the same policy, or the firewall can be bypassed.
+
 SSH is now reachable only through the VPN. The attacker no longer gets the SSH banner, the intranet still answers the LAN, and the victim still works.
 
-## What I learned
+## Key takeaways
 
 - Each defence has a precise limit that the next one covers. That is defence in depth in practice.
 - Fixing the cause (SYN cookies) beats blocking the symptom (one address).

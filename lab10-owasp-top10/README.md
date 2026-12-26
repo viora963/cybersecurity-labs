@@ -1,21 +1,27 @@
 # Lab 10: OWASP Top 10
 
-> Original instructions: [lab10.md](https://github.com/nasri-lab/introduction-cybersecurity/blob/main/labs/lab10.md)
-
 [← All labs](../README.md)
 
-## Goal
+## Brief
 
-Exploit four OWASP Top 10 (2021) categories in *ShopLab*, then fix them in the source code. The attacker starts as `alice`, an ordinary user.
+**Scenario:** *ShopLab* has passed its first round of fixes. Assess it again from the account of an ordinary user, `alice`, against the OWASP Top 10 (2021).
 
-The starter code is by Pr. NASRI. I applied the fixes following the lab instructions.
+**Objectives**
 
-| Category | Flaw | Fix |
-|---|---|---|
-| A01 Broken Access Control | Other customers' invoices, self-promotion to admin | Check owner and role on the server |
-| A05 Security Misconfiguration | Directory listing, forgotten backup, `phpinfo`, missing headers | Remove, disable, add headers |
-| A08 Integrity Failures | Any file accepted, then executed | Check type, rename, forbid execution |
-| A10 SSRF | Server fetches any URL | Allow only public HTTP(S) addresses |
+- Exploit flaws in access control, configuration, file upload and outgoing requests.
+- Fix them in the source code.
+- Replay each attack, then look for ways around the fixes.
+
+**Environment:** Docker containers with PHP and Apache. The starter code is by Pr. NASRI, and I applied the first round of fixes following the lab instructions.
+
+| Category | Weakness | Flaw | Fix |
+|---|---|---|---|
+| A01 Broken Access Control | CWE-639, CWE-862 | Other customers' invoices, self-promotion to admin | Check owner and role on the server |
+| A05 Security Misconfiguration | CWE-548 | Directory listing, forgotten backup, `phpinfo`, missing headers | Remove, disable, add headers |
+| A08 Integrity Failures* | CWE-434 | Any file accepted, then executed | Check type, rename, forbid execution |
+| A10 SSRF | CWE-918 | Server fetches any URL | Allow only public HTTP(S) addresses |
+
+\* The course files this flaw under A08. OWASP 2021 maps CWE-434 to A04, Insecure Design.
 
 ## IDOR (A01)
 
@@ -87,7 +93,10 @@ X-Frame-Options: DENY
 
 ![Internal secret returned by the server](images/ssrf-secret.png)
 
-**Fix:** the server now resolves the host and rejects private and reserved addresses.
+**First fix:** the server resolves the host and rejects private and reserved addresses.
+
+> [!CAUTION]
+> Do not reuse this version. It stops the original attack but can be bypassed. See [Second round](#second-round-bypassing-the-first-fixes).
 
 ```php
 function url_autorisee($url) {
@@ -131,16 +140,101 @@ The script uploaded before the fix was still on disk, but could no longer run:
 
 ![Forbidden](images/webshell-blocked.png)
 
-## Going further
+## Second round: bypassing the first fixes
 
-These fixes stop the attacks in the lab. In production I would also:
+Blocking the original attack is not enough, so the fixes were tested again after the lab, in separate containers. The hardened versions below were tested there, not deployed in ShopLab.
 
-- **SSRF:** connect to the address that was checked, and refuse redirects. The host is currently resolved a second time when the file is fetched, which leaves room for DNS rebinding. An allowlist of domains would be stronger.
-- **Upload:** re-encode images and store them outside the web root, since a valid image can still carry hidden code.
-- **Promotion:** use a POST request with a CSRF token instead of a GET link.
+### SSRF
 
-## What I learned
+The first fix checks an address, then lets PHP resolve the name again and follow redirects. Both gaps were exploitable:
+
+| Test | First fix | Hardened version |
+|---|---|---|
+| Direct internal address | Refused | Refused |
+| Public page redirecting to an internal one | **Secret leaked** | Refused |
+| DNS rebinding (simulated) | **Secret leaked** | Refused |
+| Response that is not an image | Accepted | Refused |
+| Response above 5 MB | Accepted | Refused |
+| Valid public image | Accepted | Accepted |
+
+The hardened version connects to the exact address it checked, never follows redirects, and accepts only images (PHP 8.2 or later):
+
+```php
+function telecharger_image(string $url): ?string {
+    $p = parse_url($url);
+    $scheme = strtolower($p['scheme'] ?? '');
+    $host   = strtolower($p['host'] ?? '');
+    $ports  = ['http' => 80, 'https' => 443];
+    if (!isset($ports[$scheme]) || isset($p['port']) || isset($p['user']) || isset($p['pass'])) return null;
+    if (!preg_match('/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/', $host)) return null;
+
+    // Every address behind the name must be public (PHP 8.2+)
+    $ips = gethostbynamel($host) ?: [];
+    if (!$ips) return null;
+    foreach ($ips as $ip) {
+        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_GLOBAL_RANGE)) return null;
+    }
+
+    $query = isset($p['query']) ? '?' . $p['query'] : '';
+    $data = '';
+    $ch = curl_init("$scheme://$host" . ($p['path'] ?? '/') . $query);
+    curl_setopt_array($ch, [
+        CURLOPT_RESOLVE        => ["$host:{$ports[$scheme]}:{$ips[0]}"], // connect to the checked address
+        CURLOPT_FOLLOWLOCATION => false,                                 // no redirect to an internal host
+        CURLOPT_PROTOCOLS      => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+        CURLOPT_PROXY          => '',
+        CURLOPT_CONNECTTIMEOUT => 3,
+        CURLOPT_TIMEOUT        => 5,
+        CURLOPT_WRITEFUNCTION  => function ($ch, $part) use (&$data) {
+            $data .= $part;
+            return strlen($data) > 5_000_000 ? 0 : strlen($part);        // stop above 5 MB
+        },
+    ]);
+    $ok = curl_exec($ch) && curl_getinfo($ch, CURLINFO_RESPONSE_CODE) === 200;
+    return $ok && @getimagesizefromstring($data) ? $data : null;
+}
+```
+
+In production, an allowlist of trusted domains and a firewall rule on outgoing traffic add a second barrier.
+
+### File upload
+
+The first rule lists forbidden extensions, and such lists are easy to leave incomplete. The hardened rule refuses everything except the names the application generates, turns PHP off in the folder and ignores any uploaded `.htaccess`:
+
+```apache
+<Directory /var/www/html/uploads>
+    AllowOverride None
+    Options -Indexes -ExecCGI
+    php_admin_flag engine off
+    Require all denied
+    <FilesMatch "^[0-9a-f]{16}\.(jpg|png|gif)$">
+        Require all granted
+    </FilesMatch>
+</Directory>
+```
+
+This goes in the Apache configuration, not in `.htaccess`. Seven script and configuration files (`.php`, `.PHP`, `.phtml`, `.php5`, `.pht`, `.php.jpg`, `.htaccess`) were all refused. PHP code hidden inside a valid image was served as an image and did not run.
+
+### Promotion link
+
+`promouvoir.php` still changes data with a GET request, so a malicious link could make an administrator promote someone (CSRF, CWE-352). It should require POST and a session token:
+
+```php
+// At login: $_SESSION['csrf'] = bin2hex(random_bytes(32));
+$jeton = $_SESSION['csrf'] ?? '';
+$recu  = $_POST['csrf'] ?? '';
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $jeton === ''
+    || !is_string($recu) || !hash_equals($jeton, $recu)) {
+    http_response_code(403);
+    exit;
+}
+```
+
+Tested on its own, only a POST request with the right token passed.
+
+## Key takeaways
 
 - Access control must be checked for each object and each action, not only at login.
 - Several of these flaws are leftovers, not bugs. Cleaning up before release is a security task.
 - Two layers on the upload matter: the second one neutralised a file that had passed before the first existed.
+- A fix needs its own attack test. The first SSRF check looked correct and still leaked the secret in two ways.

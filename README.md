@@ -1,20 +1,11 @@
 # Cybersecurity Labs
 
-My write-ups for the hands-on labs of a university cybersecurity course.
+Eight case studies in offensive and defensive security: access control, system hardening, identity, networks and web applications.
 
-Most labs follow the same loop: **attack a system, understand why it worked, fix it, then replay the attack to prove the fix holds.**
+Most of them follow the same loop: **attack a system, understand why it worked, fix it, then replay the attack to prove the fix holds.**
 
 > [!WARNING]
 > Everything here was done on deliberately vulnerable machines running locally in Docker containers or virtual machines. All names, accounts, passwords and bank details in the screenshots are fictional lab data. Never use these techniques on a system without written authorisation.
-
-## Credits
-
-These labs were designed by **Pr. Mohammed NASRI** for the course
-*Introduction à la Sécurité des Systèmes (GI2)*.
-Original instructions and starter code:
-[nasri-lab/introduction-cybersecurity](https://github.com/nasri-lab/introduction-cybersecurity)
-
-This repository contains my own write-ups, results and fixes.
 
 ## Labs
 
@@ -27,9 +18,9 @@ This repository contains my own write-ups, results and fixes.
 | [6](lab06-iam-sso/README.md) | Identity and SSO | Moved three apps from local accounts to Keycloak and LDAP | Keycloak, OpenLDAP, Docker |
 | [7](lab07-network-security/README.md) | Network security | Sniffing, ARP spoofing and SYN flood, then seven defences | Wireshark, Suricata, WireGuard, iptables |
 | [9](lab09-web-attacks/README.md) | Web attacks | SQL injection, XSS, command injection and brute force, then fixes | PHP, MySQL, Python |
-| [10](lab10-owasp-top10/README.md) | OWASP Top 10 | Exploited and fixed A01, A05, A08 and A10 in the source code | PHP, Apache |
+| [10](lab10-owasp-top10/README.md) | OWASP Top 10 | Exploited and fixed four categories, then retested and hardened the fixes | PHP, Apache |
 
-The course repository has no lab 8.
+Numbering follows the course, which has no lab 8.
 
 ## What I took away
 
@@ -40,8 +31,13 @@ The course repository has no lab 8.
 
 ## About this repository
 
-- Each lab page links to its original instructions. The lab files themselves are not copied here.
+- Each page opens with a short brief in my own words, followed by my results and fixes. The course's own files are not included.
+- Some code is vulnerable on purpose, to show the flaw. Anything that should not be reused is marked.
 - Screenshots are in French because the lab applications are. Private keys, tokens and local usernames have been left out.
 - Where a result was partial or not demonstrated, the page says so.
+
+## Credits
+
+The labs were designed by **Pr. Mohammed NASRI** for the course *Introduction à la Sécurité des Systèmes* (GI2). This repository contains my write-ups and results, plus hardening added afterwards.
 
 **Author:** Viora

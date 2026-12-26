@@ -1,14 +1,18 @@
 # Labs 3 & 4: Linux audit and hardening
 
-> Original instructions: [lab3.md](https://github.com/nasri-lab/introduction-cybersecurity/blob/main/labs/lab3.md), [lab4.md](https://github.com/nasri-lab/introduction-cybersecurity/blob/main/labs/lab4.md)
-
 [← All labs](../README.md)
 
-## Goal
+## Brief
 
-Attack a vulnerable Linux server (red team), then audit and harden it (blue team).
+**Scenario:** an outdated Linux server is exposed on the internal network. Show what an attacker can do with it, then reduce its attack surface.
 
-**Setup (lab 3):** a Kali Linux VM (`192.168.74.128`) and a Metasploitable 2 VM (`192.168.74.129`) on a private virtual network.
+**Objectives**
+
+- Map the exposed services and rank the risks.
+- Test the strength of remote access.
+- Audit the system, harden it and measure the result.
+
+**Environment:** a Kali Linux VM (`192.168.74.128`) and a Metasploitable 2 VM (`192.168.74.129`) on a private virtual network.
 
 ## Red team
 
@@ -110,8 +114,9 @@ Plugins enabled : 2
 - **59 and 62 are not strictly comparable.** The first audit ran without root (256 tests), the second in normal mode (274 tests, 2 plugins).
 - **The weak password itself was not changed**, and SSH still accepts passwords. Key-only login would be the real fix.
 - **The firewall rules and the stopped FTP service do not survive a reboot** as applied here.
+- **The firewall rules cover IPv4 only.** IPv6 needs the same policy with `ip6tables`.
 
-## What I learned
+## Key takeaways
 
 - A default-deny firewall reduces the attack surface more than fixing services one by one.
 - Find out which process really owns a port before trying to stop it.

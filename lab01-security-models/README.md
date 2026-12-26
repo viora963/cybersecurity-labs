@@ -1,12 +1,18 @@
 # Lab 1: Bell-LaPadula and Biba
 
-> Original instructions: [lab1.md](https://github.com/nasri-lab/introduction-cybersecurity/blob/main/labs/lab1.md)
-
 [← All labs](../README.md)
 
-## Goal
+## Brief
 
-Add two formal security models to a PHP/MySQL document app that had no access control.
+**Scenario:** an internal document app lets every user read and edit everything. The organisation needs classified documents to stay confidential and trusted documents to stay reliable.
+
+**Objectives**
+
+- Enforce confidentiality with Bell-LaPadula.
+- Enforce integrity with Biba.
+- Check that every forbidden read and write is refused on the server.
+
+**Environment:** PHP and MySQL, running locally.
 
 | Model | Protects | Read rule | Write rule |
 |---|---|---|---|
@@ -68,7 +74,7 @@ Alice edits a level 4 document and is refused, because `4 <= 1` is false (no wri
 
 ![Edit refused: no write up](images/biba-no-write-up.png)
 
-## What I learned
+## Key takeaways
 
 - The two models mirror each other because they answer different questions: who may *learn* this, and who may *be trusted to change* it.
 - "No write down" looks odd at first. It stops a highly cleared user from leaking secrets into a public document.

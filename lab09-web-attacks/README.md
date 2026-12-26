@@ -1,20 +1,26 @@
 # Lab 9: Web attacks and fixes
 
-> Original instructions: [lab9.md](https://github.com/nasri-lab/introduction-cybersecurity/blob/main/labs/lab9.md)
-
 [← All labs](../README.md)
 
-## Goal
+## Brief
 
-Break into *ShopLab*, a deliberately vulnerable shop, then deploy corrected code and replay every attack.
+**Scenario:** *ShopLab*, a small online shop, is about to go live. Test it as an attacker would, then fix it and replay every attack.
 
-| Attack | Root cause | Fix |
-|---|---|---|
-| SQL injection | Input concatenated into SQL | Prepared statements, least privilege |
-| Password cracking | Unsalted MD5 | bcrypt |
-| Stored XSS | Output not escaped, cookie readable by JavaScript | Escaping, `HttpOnly`, CSP |
-| Command injection | Input passed to a shell | Strict validation, `escapeshellarg` |
-| Brute force | Unlimited attempts | Captcha and lockout per IP |
+**Objectives**
+
+- Find and exploit injection, XSS and authentication flaws.
+- Fix the root cause of each one.
+- Prove that the original attacks no longer work.
+
+**Environment:** Docker containers with PHP, Apache, MySQL and an attacker machine.
+
+| Finding | Weakness | Root cause | Fix |
+|---|---|---|---|
+| SQL injection | CWE-89 | Input concatenated into SQL | Prepared statements, least privilege |
+| Password cracking | CWE-916 | Unsalted MD5 | bcrypt |
+| Stored XSS | CWE-79 | Output not escaped, cookie readable by JavaScript | Escaping, `HttpOnly`, CSP |
+| Command injection | CWE-78 | Input passed to a shell | Strict validation, `escapeshellarg` |
+| Brute force | CWE-307 | Unlimited attempts | Captcha and lockout per IP |
 
 ## Part 1: attacks
 
@@ -112,12 +118,18 @@ Failures are counted per IP address: captcha after 3, 60-second lockout after 5.
 [!] Bloqué sur 'azerty' (protection active) — brute force stoppé.
 ```
 
-## Problems I ran into
+## Remaining risks
+
+- **Brute force:** the counter is per IP address, so an attacker using many addresses can avoid it. A per-account limit and multi-factor authentication would close that gap.
+- **Session cookie:** the lab runs over HTTP. In production the cookie also needs the `Secure` flag, and the site needs HTTPS.
+- **Error messages:** `display_errors` must be off in production, because the SQL error above helped the attack.
+
+## Troubleshooting notes
 
 - **The old code kept running.** PHP's OPcache still held the vulnerable version after I copied the fixed files. Restarting the web container solved it.
 - **"MySQL server has gone away".** The corrected search page called `mysqli_prepare(db(), …)` without keeping the connection, so PHP closed it straight away. Storing it first (`$c = db();`) fixed it.
 
-## What I learned
+## Key takeaways
 
 - Three of these attacks are the same mistake: data interpreted as code.
 - Least privilege limits the damage when another defence fails.
